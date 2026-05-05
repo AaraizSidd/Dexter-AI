@@ -34,3 +34,30 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+# Dexter AI — New Sections Setup
+
+## Files to Copy
+
+| File | Copy To |
+|------|---------|
+| `OurWork.tsx` | `components/builder/OurWork.tsx` |
+| `Testimonials.tsx` | `components/builder/Testimonials.tsx` |
+| `AboutUs.tsx` | `components/builder/AboutUs.tsx` |
+| `ContactUs.tsx` | `components/builder/ContactUs.tsx` |
+| `Navbar.tsx` | `components/builder/Navbar.tsx` (replace existing) |
+| `page.tsx` | `app/page.tsx` (replace existing) |
+
+## Fonts — Add to globals.css
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+```
+
+## Sections
+
+- `#hero` — original splash / hero screen
+- `#our-work` — 6 project cards
+- `#testimonials` — interactive testimonials carousel
+- `#about` — about us with stats + team
+- `#contact` — contact form with success state
