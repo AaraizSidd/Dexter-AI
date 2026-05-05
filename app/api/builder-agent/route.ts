@@ -241,7 +241,11 @@ Keep it under 3 sentences. Be enthusiastic!`,
       response = await retryGroqChat(
         [
           { role: "system", content: getAgentSystemPrompt() },
+<<<<<<< HEAD
           ...messages.slice(-10).map(
+=======
+          ...messages.map(
+>>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
             (m): ChatMessage => ({
               role: m.role === "agent" ? "assistant" : "user",
               content: m.content,

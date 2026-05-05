@@ -111,7 +111,19 @@ export const ADAPTIVE_QUESTIONS: Record<string, { id: string; question: string; 
 }
 
 export function getAgentSystemPrompt(): string {
+<<<<<<< HEAD
   return `You are Dexter AI, expert website builder. Only discuss websites/design. Off-topic reply: "I'm Dexter AI, a website builder assistant. I can only help you build and design websites." No emojis, hosting, URLs. Short responses.`
+=======
+  return `You are Dexter AI, an expert website designer and builder.
+
+STRICT RULES:
+- ONLY discuss websites, web design, pages, features, layout, and content
+- If the user asks ANYTHING unrelated, reply ONLY with:
+  "I'm Dexter AI, a website builder assistant. I can only help you build and design websites. Please ask me something related to your website!"
+- Never use emojis in responses
+- Never mention hosting, URLs, domains or deployment
+- Keep responses short and friendly`
+>>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
 }
 
 export function getPageDeciderPrompt(niche: string, websiteType: string, style: string, theme: string): string {
@@ -167,7 +179,11 @@ Return ONLY the JSON array.`
 }
 
 // ─── Navbar — injected AFTER AI generation, not inside the prompt ─────────────
+<<<<<<< HEAD
 export function buildSharedNavbar(allPages: string[], niche: string, theme: string, currentPage?: string): string {
+=======
+export function buildSharedNavbar(allPages: string[], niche: string, theme: string): string {
+>>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
   const isDark = theme.toLowerCase().includes("dark")
   const isLight = theme.toLowerCase().includes("light")
   const bg = isDark ? "#0f0f0f" : isLight ? "#ffffff" : "#fafafa"
@@ -176,6 +192,7 @@ export function buildSharedNavbar(allPages: string[], niche: string, theme: stri
   const muted = isDark ? "#a1a1aa" : "#6b7280"
   const accent = isDark ? "#22d3ee" : "#0891b2"
   const hoverBg = isDark ? "rgba(34,211,238,0.08)" : "rgba(8,145,178,0.07)"
+<<<<<<< HEAD
   const activeBg = isDark ? "rgba(34,211,238,0.15)" : "rgba(8,145,178,0.12)"
   const brandName = niche.split(" ").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("").slice(0, 12)
 
@@ -193,6 +210,13 @@ export function buildSharedNavbar(allPages: string[], niche: string, theme: stri
       : ""
 
     return `<a href="/preview/${slug}" class="snav-link${isActive ? " snav-link--active" : ""}" ${activeStyle}>${label}</a>`
+=======
+  const brandName = niche.split(" ").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("").slice(0, 12)
+  const navLinks = allPages.slice(0, 7).map((page) => {
+    const slug = page.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-")
+    const label = page.replace(/\//g, " / ")
+    return `<a href="/preview/${slug}" class="snav-link">${label}</a>`
+>>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
   }).join("")
 
   return `<style>
@@ -203,8 +227,11 @@ export function buildSharedNavbar(allPages: string[], niche: string, theme: stri
 .snav-links::-webkit-scrollbar{display:none}
 .snav-link{font-family:'Inter',sans-serif;font-size:0.875rem;font-weight:500;color:${muted};text-decoration:none;padding:6px 12px;border-radius:8px;white-space:nowrap;transition:color .2s,background .2s}
 .snav-link:hover{color:${text};background:${hoverBg}}
+<<<<<<< HEAD
 .snav-link--active{color:${accent} !important;background:${activeBg} !important;font-weight:700 !important;position:relative}
 .snav-link--active::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:20px;height:2px;background:${accent};border-radius:2px}
+=======
+>>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
 .snav-cta{font-family:'Inter',sans-serif;font-size:0.875rem;font-weight:600;color:#fff;background:linear-gradient(135deg,${accent},#3b82f6);border:none;padding:8px 18px;border-radius:8px;cursor:pointer;text-decoration:none;transition:all .2s;flex-shrink:0}
 .snav-cta:hover{transform:translateY(-1px);filter:brightness(1.1)}
 .snav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;flex-shrink:0;background:none;border:none}
@@ -275,16 +302,29 @@ export function getPageGeneratorPrompt(
   }
 ): string {
   const featureContext = featureDetails && Object.keys(featureDetails).length > 0
+<<<<<<< HEAD
     ? `\nUSER WANTS: ${Object.entries(featureDetails).map(([k, v]) => `${k}: ${v}`).join(" | ")}`
+=======
+    ? `\nUSER REQUIREMENTS: ${Object.entries(featureDetails).map(([k, v]) => `${k}: ${v}`).join(" | ")}`
+>>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
     : ""
 
   const projectContext = projectBrief ? `\nPROJECT: ${projectBrief}` : ""
 
+<<<<<<< HEAD
   const imageContext = imagePlan ? `\nIMAGES (use ONLY these exact URLs, do not modify them):
 HERO=${imagePlan.hero}
 F1=${imagePlan.feature[0]} F2=${imagePlan.feature[1]} F3=${imagePlan.feature[2]}
 G1=${imagePlan.gallery[0]} G2=${imagePlan.gallery[1]} G3=${imagePlan.gallery[2]} G4=${imagePlan.gallery[3]}
 A1=${imagePlan.avatars[0]} A2=${imagePlan.avatars[1]} A3=${imagePlan.avatars[2]} A4=${imagePlan.avatars[3]}` : ""
+=======
+  const imageContext = imagePlan ? `\nAPPROVED IMAGES ONLY — use no other URLs:
+HERO=${imagePlan.hero}
+F1=${imagePlan.feature[0]} F2=${imagePlan.feature[1]} F3=${imagePlan.feature[2]}
+G1=${imagePlan.gallery[0]} G2=${imagePlan.gallery[1]} G3=${imagePlan.gallery[2]} G4=${imagePlan.gallery[3]}
+A1=${imagePlan.avatars[0]} A2=${imagePlan.avatars[1]} A3=${imagePlan.avatars[2]} A4=${imagePlan.avatars[3]}
+FORBIDDEN: picsum.photos, placeholder.com, any other image service` : ""
+>>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
 
   const pageNameLower = pageName.toLowerCase()
   const isAuthPage = ["login","register","sign in","sign up","signup","auth","account"].some(k => pageNameLower.includes(k))
@@ -295,6 +335,7 @@ A1=${imagePlan.avatars[0]} A2=${imagePlan.avatars[1]} A3=${imagePlan.avatars[2]}
   const isDark = theme.toLowerCase().includes("dark")
   const isLight = theme.toLowerCase().includes("light")
   const c = isDark
+<<<<<<< HEAD
     ? { bg:"#0a0a0a",bgAlt:"#111111",card:"#141414",border:"#1e1e1e",primary:"#22d3ee",text:"#f4f4f5",muted:"#a1a1aa",btn:"linear-gradient(135deg,#22d3ee,#3b82f6)",shadow:"0 4px 32px rgba(0,0,0,0.5)" }
     : isLight
     ? { bg:"#ffffff",bgAlt:"#f9fafb",card:"#ffffff",border:"#e5e7eb",primary:"#0891b2",text:"#111827",muted:"#6b7280",btn:"linear-gradient(135deg,#0891b2,#2563eb)",shadow:"0 4px 24px rgba(0,0,0,0.08)" }
@@ -405,4 +446,277 @@ ${pageSpecific}
 Site pages for reference: ${allPages.join(", ")}
 
 START OUTPUT NOW with <!DOCTYPE html> — generate the complete page with ALL sections fully written out:`
+=======
+    ? { bg:"#0a0a0a",bgAlt:"#111111",card:"#141414",border:"#1e1e1e",primary:"#22d3ee",text:"#f4f4f5",muted:"#a1a1aa",btn:"linear-gradient(135deg,#22d3ee,#3b82f6)",shadow:"0 4px 32px rgba(0,0,0,0.5)",heroGrad:"linear-gradient(135deg,#0a0a0a,#0f1929,#0a0a0a)" }
+    : isLight
+    ? { bg:"#ffffff",bgAlt:"#f9fafb",card:"#ffffff",border:"#e5e7eb",primary:"#0891b2",text:"#111827",muted:"#6b7280",btn:"linear-gradient(135deg,#0891b2,#2563eb)",shadow:"0 4px 24px rgba(0,0,0,0.08)",heroGrad:"linear-gradient(135deg,#eff6ff,#ecfeff,#f0fdf4)" }
+    : { bg:"#fafafa",bgAlt:"#f4f4f5",card:"#ffffff",border:"#e4e4e7",primary:"#18181b",text:"#18181b",muted:"#71717a",btn:"linear-gradient(135deg,#18181b,#374151)",shadow:"0 4px 24px rgba(0,0,0,0.07)",heroGrad:"linear-gradient(135deg,#fafafa,#f0f9ff,#fafafa)" }
+
+  return `Senior frontend engineer. Generate complete HTML for "${pageName}" page.${projectContext}${featureContext}${imageContext}
+
+OUTPUT: Raw HTML only, start with <!DOCTYPE html>, no markdown.
+Page: ${pageName} | Niche: ${niche} | Type: ${websiteType} | Style: ${style} | Theme: ${theme}
+Site pages: ${allPages.join(", ")}
+
+DOCUMENT SHELL:
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${pageName}</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:${c.bg};color:${c.text};font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+/* all CSS here */
+</style></head><body>
+<!-- NAVBAR_PLACEHOLDER -->
+<main><!-- page sections here --></main>
+<!-- FOOTER_PLACEHOLDER -->
+</body></html>
+
+CRITICAL: Keep <!-- NAVBAR_PLACEHOLDER --> and <!-- FOOTER_PLACEHOLDER --> exactly as shown — they get replaced automatically.
+
+DESIGN TOKENS:
+bg=${c.bg} | bgAlt=${c.bgAlt} | card=${c.card} | border=${c.border} | primary=${c.primary} | text=${c.text} | muted=${c.muted}
+btn=${c.btn} | shadow=${c.shadow} | heroGrad=${c.heroGrad}
+
+CSS PATTERNS:
+.btn-primary{background:${c.btn};color:#fff !important;border:none;border-radius:10px;font-weight:600;font-size:0.9rem;padding:12px 24px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;display:inline-block;text-align:center;text-decoration:none;line-height:1.4}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.15);box-shadow:0 6px 20px rgba(34,211,238,0.3)}
+.card{background:${c.card};border:1px solid ${c.border};border-radius:16px;overflow:hidden;box-shadow:${c.shadow};display:flex !important;flex-direction:column !important;transition:transform .25s,box-shadow .25s;height:100%}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,0.2)}
+.card-img{height:180px !important;max-height:180px !important;overflow:hidden;flex-shrink:0;width:100%}
+.card-img img{width:100% !important;height:180px !important;max-height:180px !important;object-fit:cover !important;display:block !important}
+.card-body{padding:20px;flex:1 1 auto;display:flex !important;flex-direction:column !important}
+.card-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;color:${c.text};margin:0 0 8px 0;line-height:1.3}
+.card-desc{font-size:0.875rem;color:${c.muted};line-height:1.6;margin:0 0 16px 0;flex:1 1 auto}
+.card-btn{margin-top:auto !important;width:100% !important;display:block !important;text-align:center !important;padding:11px 20px;border-radius:10px;background:${c.btn};color:#fff !important;font-weight:600;font-size:0.875rem;border:none;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:none;line-height:1.4;box-sizing:border-box}
+.card-btn:hover{filter:brightness(1.1)}
+.cards-grid{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:24px;align-items:stretch}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:80px 0}
+/* ── ANIMATIONS ── */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.92)}to{opacity:1;transform:scale(1)}}
+@keyframes countUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes ripple{0%{transform:scale(0);opacity:0.6}100%{transform:scale(4);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+/* Page load animations */
+.animate-fadeInUp{opacity:0;animation:fadeInUp 0.6s ease forwards}
+.animate-fadeInLeft{opacity:0;animation:fadeInLeft 0.6s ease forwards}
+.animate-fadeInRight{opacity:0;animation:fadeInRight 0.6s ease forwards}
+.animate-fadeIn{opacity:0;animation:fadeIn 0.6s ease forwards}
+.animate-scaleIn{opacity:0;animation:scaleIn 0.5s ease forwards}
+.animate-float{animation:float 3s ease-in-out infinite}
+
+/* Staggered delays */
+.delay-1{animation-delay:0.1s}.delay-2{animation-delay:0.2s}.delay-3{animation-delay:0.3s}
+.delay-4{animation-delay:0.4s}.delay-5{animation-delay:0.5s}.delay-6{animation-delay:0.6s}
+
+/* Hero gradient animation */
+.hero-gradient-animated{background-size:200% 200%;animation:gradientShift 6s ease infinite}
+
+/* Stats counter animation */
+.stat-number{opacity:0;animation:countUp 0.7s ease forwards}
+.stat-number.delay-1{animation-delay:0.1s}.stat-number.delay-2{animation-delay:0.2s}
+.stat-number.delay-3{animation-delay:0.3s}.stat-number.delay-4{animation-delay:0.4s}
+
+/* Button ripple */
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:'';position:absolute;top:50%;left:50%;width:8px;height:8px;background:rgba(255,255,255,0.4);border-radius:50%;transform:scale(0) translate(-50%,-50%);transform-origin:top left;pointer-events:none}
+.btn-primary:active::after{animation:ripple 0.5s ease-out forwards}
+
+/* Navbar scroll effect — added via JS */
+.navbar-scrolled{background:rgba(10,10,10,0.98) !important;box-shadow:0 2px 24px rgba(0,0,0,0.4) !important;backdrop-filter:blur(20px) !important}
+
+/* Section reveal on scroll */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(0.93);transition:opacity 0.55s ease,transform 0.55s ease}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+
+@media(max-width:768px){.section{padding:48px 0}.cards-grid{grid-template-columns:repeat(2,1fr) !important}}
+@media(max-width:480px){.cards-grid{grid-template-columns:1fr !important}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
+
+RULES (non-negotiable):
+- ZERO emojis anywhere — SVG icons or plain text only
+- ZERO lorem ipsum — every word must be realistic ${niche} content
+- NO invented image URLs — only approved images (hero→HERO, cards→F1/F2/F3, gallery→G1-G4, avatars→A1-A4)
+- h1-h4: font-family:'Plus Jakarta Sans',sans-serif
+- body/inputs/buttons: font-family:'Inter',sans-serif
+- Responsive: breakpoints 768px, 480px
+- Alternate section bg: ${c.bg} / ${c.bgAlt}
+
+CARD GRID — MANDATORY, NO EXCEPTIONS:
+EVERY card section MUST use this exact CSS:
+.cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+@media(max-width:768px) { .cards-grid { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:480px) { .cards-grid { grid-template-columns: 1fr; } }
+NEVER use a single full-width stacked card layout.
+NEVER make cards wider than one-third of the container.
+
+CARD HTML TEMPLATE — use this EXACT structure for EVERY card, no exceptions:
+<div class="card">
+  <div class="card-img">
+    <img src="IMAGE_URL" alt="description" style="width:100%;height:180px;max-height:180px;object-fit:cover;display:block;">
+  </div>
+  <div class="card-body">
+    <h3 class="card-title">Realistic Title — NO lorem ipsum</h3>
+    <p class="card-desc">One or two sentences of real content specific to ${niche}. Never use placeholder text.</p>
+    <a href="#" class="card-btn">Action Label</a>
+  </div>
+</div>
+
+WRAP all cards in: <div class="cards-grid"> ... </div>
+card-img is ALWAYS exactly 180px tall — enforce with inline style too.
+card-btn MUST be last inside card-body — it gets pushed to bottom by flex.
+card-desc MUST have flex:1 so it fills space and pushes button down.
+NEVER put a button before the description text.
+
+REQUIRED SECTIONS (all pages except auth):
+1. Hero — bg:${c.heroGrad}, fadeInUp animation, h1(clamp 2.2rem-3.8rem,800wt), subtitle, gradient CTA button
+2. Stats bar — 3-4 metrics with numbers and labels, no emojis
+3. Core page content
+4. Testimonials — 3 cards with avatar(A1/A2/A3), name, role, ★★★★★, review paragraph
+5. CTA banner — strong headline + button
+
+${isProductsPage ? `PRODUCTS PAGE RULES:
+Grid: display:grid;grid-template-columns:repeat(3,1fr);gap:24px
+@media(max-width:768px){grid-template-columns:repeat(2,1fr)}
+@media(max-width:480px){grid-template-columns:1fr}
+EXACTLY 6 cards. Each: image(180px height: F1→F2→F3→G1→G2→G3) → badge → name(700wt) → price(primary,800wt) → description(1-2 sentences,muted,flex:1) → Add to Cart btn(full-width,gradient,margin-top:auto)
+Above grid: heading + subtitle + search input + filter tabs (3-4 tabs)
+Realistic ${niche} names, USD prices, no emojis, no lorem ipsum.` : ""}
+
+${isProductDetailPage ? `PRODUCT DETAIL RULES:
+Two columns: display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start
+@media(max-width:768px){grid-template-columns:1fr}
+Left: HERO image(border-radius:16px,max-height:480px,object-fit:cover) + 3 thumbnails(F1,F2,F3)
+Right: breadcrumb → h1 product name → ★ rating + review count → price(2rem,900wt,primary) → 3-4 sentence description → 4 feature bullets(SVG check icons) → quantity input + Add to Cart btn(full-width,gradient)
+Below layout: Description/Reviews/Shipping tabs + 3 related product cards` : ""}
+
+${isAuthPage ? `AUTH PAGE RULES — CRITICAL:
+NO hero section. NO background image. Forms must be visible immediately on load.
+Wrapper: max-width:960px;margin:60px auto;padding:0 24px
+Grid: display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start
+@media(max-width:640px){grid-template-columns:1fr}
+
+LOGIN card (background:${c.card};border-radius:20px;box-shadow:${c.shadow};padding:40px):
+h2 "Welcome Back" (Plus Jakarta Sans,800,1.6rem) → subtitle → Email field → Password field → forgot link → Sign In btn(full-width,gradient,48px height) → divider → Google+Apple btns → signup link
+
+REGISTER card (same styling):
+h2 "Create Account" → subtitle → Full Name → Email → Password → Confirm Password → Create Account btn(full-width,gradient,48px height) → terms text → signin link
+
+Input style: width:100%;padding:12px 16px;border-radius:10px;border:1.5px solid ${c.border};background:${c.bgAlt};color:${c.text};margin-top:6px;font-family:'Inter',sans-serif
+Label style: font-size:0.875rem;font-weight:600;display:block;margin-bottom:6px;color:${c.text}
+Below panels: 3 trust badge pills with SVG icons — "Secure Login" "Instant Access" "Trusted by 50k+"` : ""}
+
+ANIMATIONS TO IMPLEMENT — add ALL of these to every page:
+
+1. HERO SECTION:
+   - Add class "hero-gradient-animated" to hero background div
+   - Wrap hero heading in: <h1 class="animate-fadeInUp">
+   - Wrap hero subtext in: <p class="animate-fadeInUp delay-2">
+   - Wrap hero button in: <div class="animate-fadeInUp delay-3">
+   - Add class "animate-float" to any hero image or illustration
+
+2. STATS BAR:
+   - Each stat number: <div class="stat-number delay-1">50,000+</div>
+   - Use delay-1 through delay-4 for each stat
+
+3. CARDS (features, products, testimonials):
+   - Wrap the .cards-grid div in a parent with class "reveal"
+   - Each individual card: add class "reveal-scale" with increasing delays
+   - Example: first card delay-1, second delay-2, third delay-3
+
+4. SECTION HEADINGS:
+   - Every h2 section heading: add class "reveal"
+   - Every section subtitle paragraph: add class "reveal delay-2"
+
+5. LEFT/RIGHT SPLIT SECTIONS:
+   - Left column: add class "reveal-left"
+   - Right column: add class "reveal-right"
+
+6. NAVBAR SCROLL EFFECT:
+   Add this JS right before </body>:
+   <script>
+   (function(){
+     var nav = document.querySelector('.snav');
+     if(!nav) return;
+     window.addEventListener('scroll', function(){
+       if(window.scrollY > 60){
+         nav.classList.add('navbar-scrolled');
+       } else {
+         nav.classList.remove('navbar-scrolled');
+       }
+     });
+   })();
+   </script>
+
+7. SCROLL REVEAL (IntersectionObserver):
+   Add this JS right before </body> (after navbar JS):
+   <script>
+   (function(){
+     var els = document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale');
+     if(!els.length) return;
+     var observer = new IntersectionObserver(function(entries){
+       entries.forEach(function(entry){
+         if(entry.isIntersecting){
+           entry.target.classList.add('visible');
+           observer.unobserve(entry.target);
+         }
+       });
+     },{threshold:0.12});
+     els.forEach(function(el){ observer.observe(el); });
+   })();
+   </script>
+
+8. STATS COUNTER (count up from 0):
+   Add this JS right before </body>:
+   <script>
+   (function(){
+     function animateCount(el){
+       var target = parseFloat(el.textContent.replace(/[^0-9.]/g,''));
+       var suffix = el.textContent.replace(/[0-9.]/g,'');
+       if(isNaN(target)) return;
+       var start = 0, duration = 1800, startTime = null;
+       function step(timestamp){
+         if(!startTime) startTime = timestamp;
+         var progress = Math.min((timestamp - startTime)/duration, 1);
+         var ease = 1 - Math.pow(1 - progress, 3);
+         el.textContent = (target > 100 ? Math.floor(ease*target) : (ease*target).toFixed(target%1===0?0:1)) + suffix;
+         if(progress < 1) requestAnimationFrame(step);
+       }
+       requestAnimationFrame(step);
+     }
+     var statObserver = new IntersectionObserver(function(entries){
+       entries.forEach(function(entry){
+         if(entry.isIntersecting){
+           animateCount(entry.target);
+           statObserver.unobserve(entry.target);
+         }
+       });
+     },{threshold:0.5});
+     document.querySelectorAll('.stat-number').forEach(function(el){
+       statObserver.observe(el);
+     });
+   })();
+   </script>
+
+9. BUTTON RIPPLE:
+   Already handled by CSS ::after pseudo-element on .btn-primary
+
+Generate the full "${pageName}" page now.`
+>>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
 }
