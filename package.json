@@ -9,10 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-<<<<<<< HEAD
-    "@google/generative-ai": "^0.24.1",
-=======
->>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
     "framer-motion": "^12.38.0",
     "groq-sdk": "^1.1.2",
     "next": "16.2.4",

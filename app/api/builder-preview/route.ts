@@ -35,33 +35,33 @@ async function retryGroqChat(messages: ChatMessage[], maxTokens: number, retries
 
 /**
  * Post-processing: inject the pre-built navbar and footer into the AI-generated HTML.
-<<<<<<< HEAD
+
  * Passes currentPage so the active link gets highlighted in the navbar.
-=======
+
  * The AI is told to place <!-- NAVBAR_PLACEHOLDER --> and <!-- FOOTER_PLACEHOLDER -->
  * in its output. We replace those with the real HTML here, so we don't waste tokens
  * sending navbar/footer HTML as part of the prompt.
->>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
+
  */
 function injectNavbarAndFooter(
   html: string,
   allPages: string[],
   niche: string,
-<<<<<<< HEAD
+
   theme: string,
   currentPage?: string
 ): string {
   const navbar = buildSharedNavbar(allPages, niche, theme, currentPage)
-=======
+
   theme: string
 ): string {
   const navbar = buildSharedNavbar(allPages, niche, theme)
->>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
+
   const footer = buildSharedFooter(niche, theme)
 
   let result = html
 
-<<<<<<< HEAD
+
   result = result.replace(/<!--\s*NAVBAR_PLACEHOLDER\s*-->/gi, navbar)
   result = result.replace(/<!--\s*FOOTER_PLACEHOLDER\s*-->/gi, footer)
 
@@ -70,7 +70,7 @@ function injectNavbarAndFooter(
   }
 
   if (!result.includes("sftr")) {
-=======
+
   // Replace placeholder comments
   result = result.replace(/<!--\s*NAVBAR_PLACEHOLDER\s*-->/gi, navbar)
   result = result.replace(/<!--\s*FOOTER_PLACEHOLDER\s*-->/gi, footer)
@@ -82,14 +82,14 @@ function injectNavbarAndFooter(
 
   // Fallback: inject footer before </body> if placeholder was missed
   if (!result.includes(footer)) {
->>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
+
     result = result.replace(/<\/body>/i, `${footer}\n</body>`)
   }
 
   return result
 }
 
-<<<<<<< HEAD
+
 /**
  * Fix 1: Remove external font/CSS links that fail silently in iframe srcdoc sandbox.
  * Fix 2: Inject safety CSS for cards and images to prevent layout breaks.
@@ -132,8 +132,8 @@ function sanitizeHtml(html: string): string {
   return result
 }
 
-=======
->>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
+
+
 // GET — feature questions for a page
 export async function GET(request: NextRequest) {
   try {
@@ -163,19 +163,19 @@ export async function GET(request: NextRequest) {
       800
     )
 
-<<<<<<< HEAD
-=======
+
+
     // Robust JSON cleaning — handle truncated arrays gracefully
->>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
+
     let cleaned = questionsJson
       .replace(/```json\n?/g, "")
       .replace(/```\n?/g, "")
       .trim()
 
-<<<<<<< HEAD
-=======
+
+
     // If JSON is truncated, attempt to close the array
->>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
+
     if (!cleaned.endsWith("]")) {
       const lastCompleteObj = cleaned.lastIndexOf("},")
       if (lastCompleteObj > 0) {
@@ -190,10 +190,10 @@ export async function GET(request: NextRequest) {
 
   } catch (error) {
     console.error("[Dexter] Feature questions error:", error)
-<<<<<<< HEAD
-=======
+
+
     // Return empty questions on failure — the page will just be built without customization
->>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
+
     return NextResponse.json({ success: true, questions: [], pageName: "" })
   }
 }
@@ -288,7 +288,7 @@ export async function POST(request: NextRequest) {
         {
           role: "system",
           content:
-<<<<<<< HEAD
+
            "You are an expert HTML/CSS developer. Generate COMPLETE, FULLY FILLED standalone HTML pages. " +
 "The <main> section MUST contain real, complete content — never leave it empty or with placeholder text. " +
 "Return ONLY raw HTML starting with <!DOCTYPE html>. " +
@@ -296,29 +296,22 @@ export async function POST(request: NextRequest) {
 "Never use emojis in content. Never use Google Fonts @import. Use system fonts only. " +
 "All product/service text must be real English — no lorem ipsum. " +
 "Keep <!-- NAVBAR_PLACEHOLDER --> and <!-- FOOTER_PLACEHOLDER --> comments exactly as written.",
-=======
-            "You are an expert HTML/CSS developer. Generate complete, standalone HTML pages. " +
-            "Return ONLY raw HTML starting with <!DOCTYPE html>. " +
-            "No markdown, no code blocks, no explanations. " +
-            "Never use emojis. " +
-            "Keep <!-- NAVBAR_PLACEHOLDER --> and <!-- FOOTER_PLACEHOLDER --> comments exactly as written.",
->>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
         },
         { role: "user", content: prompt },
       ],
       6000
     )
 
-<<<<<<< HEAD
-=======
+
+
     // Strip any markdown wrappers the model might add
->>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
+
     const strippedHtml = rawHtml
       .replace(/```html\n?/g, "")
       .replace(/```\n?/g, "")
       .trim()
 
-<<<<<<< HEAD
+
     // Step 1: inject navbar + footer (pass pageName as currentPage for active link)
     const withNav = injectNavbarAndFooter(
       strippedHtml,
@@ -331,16 +324,10 @@ export async function POST(request: NextRequest) {
     // Step 2: sanitize (strip broken font links, inject card safety CSS)
     const finalHtml = sanitizeHtml(withNav)
 
-=======
-    // Inject the real navbar and footer (post-processing — saves ~8000 prompt tokens)
-    const finalHtml = injectNavbarAndFooter(
-      strippedHtml,
-      allPages || [pageName],
-      niche || websiteType || "website",
-      theme || "dark"
-    )
 
->>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
+
+
+
     return NextResponse.json({ success: true, html: finalHtml, pageName })
 
   } catch (error) {
@@ -350,4 +337,4 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     )
   }
-}
+}}}

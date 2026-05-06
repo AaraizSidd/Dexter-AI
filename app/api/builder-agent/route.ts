@@ -27,9 +27,8 @@ type PromptBuildPlan = {
 }
 
 const OFF_TOPIC_REPLY =
-  "I'm Dexter AI, a website builder assistant. I can only help you build and design websites. Please ask me something related to your website! 🚀"
+  "I'm Dexter AI, a website builder assistant. I can only help you build and design websites. Please ask me something related to your website!"
 
-// Checks if the message is related to website building
 async function isOffTopic(message: string): Promise<boolean> {
   const result = await groqChat(
     [
@@ -92,29 +91,22 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Messages are required" }, { status: 400 })
     }
 
-    // --- OFF-TOPIC GUARD ---
-    // Only check for free-text inputs, not structured steps like suggest_pages/theme
     const freeTextSteps = ["build_from_prompt", "chat", "complete", ""]
-    const userMessage =
-      prompt || messages[messages.length - 1]?.content || ""
+    const userMessage = prompt || messages[messages.length - 1]?.content || ""
 
-    if (
-      freeTextSteps.includes(currentStep) &&
-      userMessage.trim().length > 0
-    ) {
+    if (freeTextSteps.includes(currentStep) && userMessage.trim().length > 0) {
       const offTopic = await isOffTopic(userMessage)
       if (offTopic) {
         return NextResponse.json({
           success: true,
           message: OFF_TOPIC_REPLY,
-          offTopic: true,           // <-- frontend checks this flag
+          offTopic: true,
           nextStep: currentStep,
           suggestedPages: [],
           isPageSuggestion: false,
         })
       }
     }
-    // --- END OFF-TOPIC GUARD ---
 
     let response = ""
     let suggestedPages: string[] = []
@@ -193,8 +185,7 @@ export async function POST(request: NextRequest) {
         [
           {
             role: "system",
-            content:
-              "You are a web design expert. Return only a JSON array of page names.",
+            content: "You are a web design expert. Return only a JSON array of page names.",
           },
           { role: "user", content: pageDeciderPrompt },
         ],
@@ -206,17 +197,9 @@ export async function POST(request: NextRequest) {
           .replace(/```json\n?/g, "")
           .replace(/```\n?/g, "")
           .trim()
-        suggestedPages = normalizeSuggestedPages(
-          JSON.parse(cleaned) as string[]
-        )
+        suggestedPages = normalizeSuggestedPages(JSON.parse(cleaned) as string[])
       } catch {
-        suggestedPages = [
-          "Login/Register",
-          "Home",
-          "Dashboard",
-          "Profile",
-          "Settings",
-        ]
+        suggestedPages = ["Login/Register", "Home", "Dashboard", "Profile", "Settings"]
       }
 
       isPageSuggestion = true
@@ -241,11 +224,7 @@ Keep it under 3 sentences. Be enthusiastic!`,
       response = await retryGroqChat(
         [
           { role: "system", content: getAgentSystemPrompt() },
-<<<<<<< HEAD
           ...messages.slice(-10).map(
-=======
-          ...messages.map(
->>>>>>> 4e483051b7a7e15b8f51183a835af147450fb3c4
             (m): ChatMessage => ({
               role: m.role === "agent" ? "assistant" : "user",
               content: m.content,
